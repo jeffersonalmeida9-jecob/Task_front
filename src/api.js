@@ -19,13 +19,21 @@ api.interceptors.response.use(
     }
 );
 
-export function mensagensDeErro(erro) {
-    const dados = erro.response?.data?.erro;
+    export function mensagensDeErro(erro) {
+        const dados = erro.response?.data?.erro;
 
-    if (!dados) {
-        return ['Não foi possivel conectar à API.'];
+        if (!dados) {
+            return ['Não foi possível conectar à API.'];
+        }
+
+        if (typeof dados === 'string') {
+            return [dados];
+        }
+
+        if (dados.detalhes) return dados.detalhes;
+        if (dados.mensagem) return [dados.mensagem];
+
+        return ['Ocorreu um erro inesperado.'];
     }
-    if (dados.detalhes) return dados.detalhes;
-    return [dados.mensagem];
-}
-export default api;
+
+    export default api;
