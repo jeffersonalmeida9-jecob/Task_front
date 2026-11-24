@@ -72,7 +72,9 @@ function ModalTarefa({ aberto, onFechar, onSalvar, tarefa=null, coluna='afazer',
         <div className={styles.overlay} onClick={onFechar}>
             <div className={styles.card} onClick={e => e.stopPropagation()}>
                 <h2>{tarefa ? 'Editar tarefa' : 'Nova tarefa'}</h2>
+                <label htmlFor="tarefa-texto">Tarefa</label>
                 <input 
+                    id = 'tarefa-texto'
                     placeholder='Texto da tarefa' 
                     value={texto}
                     onChange={e => setTexto(e.target.value)} 

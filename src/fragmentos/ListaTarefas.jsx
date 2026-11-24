@@ -10,7 +10,7 @@ function ListaTarefas({ tarefas, onDeletar, onEditar, onMover, colunaAnterior, c
                     Nenhuma tarefa cadastrada. Adicione uma acima!
                 </p>
             )}
-    
+ 
             {tarefas.length > 0 && (
                 <ul id='lista-tarefas'>
                     {tarefas.map(tarefa => (
