@@ -74,5 +74,32 @@ describe('ModalTarefa', () => {
         await user.type(campo, 'Estudar mocks');
         expect(campo).toHaveValue('Estudar mocks');
     });
+
+    test('Cancelar e Esc chamam onFechar', async () => {
+        const user = userEvent.setup();
+        const onFechar = vi.fn();
+        abrirModal({ onFechar });
+        await user.click(screen.getByRole('button', { name: 'Cancelar'  }));
+        await user.keyboard('{Escape}');
+        expect(onFechar).toHaveBeenCalledTimes(2);
+    });
+
+    test('Salvar envia os dados e fecha o modal', async () => {
+        const user = userEvent.setup();
+        const onSalvar = vi.fn().mockResolvedValue();
+        const onFechar = vi.fn();
+        abrirModal({ onSalvar, onFechar, coluna: 'afazer' });
+        await user.type(screen.getByLabelText('Tarefa'), 'Estudar mocks');
+        await user.selectOptions(screen.getByLabelText('Prioridade'), 'Alto');
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+        expect(onSalvar).toHaveBeenCalledWith({
+            texto: 'Estudar mocks',
+            coluna: 'afazer',
+            prioridade_id: 1,
+            usuario_id: 1,
+            projeto_id: 10,
+        });
+        expect(onFechar).toHaveBeenCalledTimes(1);
+    });
 });
 

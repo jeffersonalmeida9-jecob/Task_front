@@ -64,4 +64,18 @@ describe('TarefaItem', () => {
         await user.dblClick(screen.getByText('Estudar'));
         expect(onEditar).toHaveBeenCalledTimes(1);
     });
+
+    test('a API recusa: mostra os erros e não fecha', async () => {
+        const user = userEvent.setup();
+        const erro400 = {
+        response: { data: { erro: { detalhes: ['texto é obrigatório'] } } },
+        };
+        const onSalvar = vi.fn().mockRejectedValue(erro400);
+        const onFechar = vi.fn();
+        abrir({ onSalvar, onFechar });
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+        expect(await screen.findByText('texto é obrigatório'))
+        .toBeInTheDocument();
+        expect(onFechar).not.toHaveBeenCalled();
+    });
 });

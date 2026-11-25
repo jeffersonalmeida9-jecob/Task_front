@@ -81,7 +81,8 @@ function ModalTarefa({ aberto, onFechar, onSalvar, tarefa=null, coluna='afazer',
                 />
 
                     {/* Select de Prioridade */}
-                    <select value={idPrioridade} onChange={e => setIdPrioridade(e.target.value)}>
+                    <label htmlFor="prioridade">Prioridade</label>
+                    <select id="prioridade" value={idPrioridade} onChange={e => setIdPrioridade(e.target.value)}>
                       {prioridades.map(p => (
                         <option key={p.id} value={p.id}>{p.descricao}</option>
                       ))}
@@ -89,7 +90,8 @@ function ModalTarefa({ aberto, onFechar, onSalvar, tarefa=null, coluna='afazer',
 
 
                     {/*select de projeto*/}
-                     <select value={idProjeto} onChange={(e) => setIdProjeto(e.target.value)}>
+                    <label htmlFor="projeto">Projeto</label>
+                     <select id="projeto" value={idProjeto} onChange={(e) => setIdProjeto(e.target.value)}>
                         {projetos.map((p) => (
                             <option key={p.id} value={p.id}>
                                 {p.nome}
@@ -98,7 +100,8 @@ function ModalTarefa({ aberto, onFechar, onSalvar, tarefa=null, coluna='afazer',
                     </select>
                     
                     {/*select de usuario*/}
-                    <select value={idUsuario} onChange={(e) => setIdUsuario(e.target.value)}>
+                    <label htmlFor="usuario">Responsável</label>
+                    <select id="usuario" value={idUsuario} onChange={(e) => setIdUsuario(e.target.value)}>
                         {usuarios.map((u) => (
                             <option key={u.id} value={u.id}>
                                 {u.nome}
