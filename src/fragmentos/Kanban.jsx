@@ -121,7 +121,7 @@ function Kanban() {
               <div className="kanban-coluna-header">
                 <h2>A Fazer</h2>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                  <button className="kanban-btn-add" onClick={() => abrirModalCriar("afazer")}>+</button>
+                  <button title="Nova tarefa em A Fazer" className="kanban-btn-add" onClick={() => abrirModalCriar("afazer")}>+</button>
                 </div>
               </div>
               <ListarTarefas 
@@ -139,7 +139,7 @@ function Kanban() {
               <div className="kanban-coluna-header">
                 <h2>Em Andamento</h2>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                  <button className="kanban-btn-add" onClick={() => abrirModalCriar("andamento")}>+</button>
+                  <button title="Nova tarefa em Andamento" className="kanban-btn-add" onClick={() => abrirModalCriar("andamento")}>+</button>
                 </div>
               </div>
               <ListarTarefas 
@@ -157,7 +157,7 @@ function Kanban() {
               <div className="kanban-coluna-header">
                 <h2>Concluído</h2>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                  <button className="kanban-btn-add" onClick={() => abrirModalCriar("concluido")}>+</button>
+                  <button title="Nova tarefa em Conclida" className="kanban-btn-add" onClick={() => abrirModalCriar("concluido")}>+</button>
                 </div>
               </div>
               <ListarTarefas 

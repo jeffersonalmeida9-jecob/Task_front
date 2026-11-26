@@ -101,5 +101,69 @@ describe('ModalTarefa', () => {
         });
         expect(onFechar).toHaveBeenCalledTimes(1);
     });
+
+    test('a API recusa: mostra os erros e não fecha', async () => {
+        const user = userEvent.setup();
+        const erro400 = {
+        response: { data: { erro: { detalhes: ['texto é obrigatório'] } } },
+        };
+        const onSalvar = vi.fn().mockRejectedValue(erro400);
+        const onFechar = vi.fn();
+        abrirModal({ onSalvar, onFechar });
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+        expect(await screen.findByText('texto é obrigatório'))
+        .toBeInTheDocument();
+        expect(onFechar).not.toHaveBeenCalled();
+    });
+
+    test('com um onSalvar que nunca responde, o botão vira "Salvando..." e fica desabilitado', async () => {
+        const user = userEvent.setup();
+        const onSalvar = vi.fn(() => new Promise(() => {}));
+        abrirModal({ onSalvar });
+        await user.type(screen.getByLabelText('Tarefa'), 'Estudar mocks');
+        const botaoSalvar = screen.getByRole('button', { name: 'Salvar' });
+        await user.click(botaoSalvar);
+        expect(screen.getByRole('button', { name: 'Salvando...' })).toBeDisabled();
+    });
+
+    test('ao editar, o onSalvar recebe o id e a coluna da tarefa', async () => {
+        const user = userEvent.setup();
+        const onSalvar = vi.fn().mockResolvedValue();
+        
+        const tarefa = {
+            id: 7,
+            texto: 'Revisar a API',
+            coluna: 'andamento',
+            idprioridade: 1,
+            usuario_id: 2,
+            projeto_id: 20,
+        };
+    
+        abrirModal({ tarefa, onSalvar });
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+        expect(onSalvar).toHaveBeenCalledWith(
+            expect.objectContaining({
+                id: 7,
+                coluna: 'andamento',
+            })
+        );
+    });
+
+    test('escolher Bruno Melo como responsável envia usuario_id 2', async () => {
+        const user = userEvent.setup();
+        const onSalvar = vi.fn().mockResolvedValue();
+        abrirModal({ onSalvar });
+        await user.type(screen.getByLabelText('Tarefa'), 'Estudar mocks');
+        await user.selectOptions(
+            screen.getByLabelText('Responsável'),
+            '2'
+        );
+        await user.click(screen.getByRole('button', { name: 'Salvar' }));
+        expect(onSalvar).toHaveBeenCalledWith(
+            expect.objectContaining({
+                usuario_id: 2,
+            })
+        );
+    });
 });
 

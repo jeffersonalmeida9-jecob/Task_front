@@ -48,7 +48,7 @@ function TarefaItem({ texto, concluida = false, prioridade = "", onDeletar, onEd
                             →
                         </button>
                     )}
-                    <button className={styles.btnDeletar} onClick={e => {e.stopPropagation(); onDeletar();}}>
+                    <button title="Excluir tarefa" className={styles.btnDeletar} onClick={e => {e.stopPropagation(); onDeletar();}}>
                         X
                     </button>
                 </div>
