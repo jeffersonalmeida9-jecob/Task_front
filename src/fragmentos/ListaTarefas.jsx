@@ -7,7 +7,7 @@ function ListaTarefas({ tarefas, onDeletar, onEditar, onMover, colunaAnterior, c
         <section id='lista-section'>
             {tarefas.length === 0 && (
                 <p className='msg-vazia'>
-                    Nenhuma tarefa cadastrada. Adicione uma acima!
+                    Nenhuma tarefa cadastrada. <br/> Clique em + para adicionar!
                 </p>
             )}
  
