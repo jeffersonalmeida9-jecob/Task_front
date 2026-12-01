@@ -13,7 +13,7 @@ function tarefasExemplo() {
 describe('ListaTarefas', () => {
     test('lista vazia mostra a mensagem e nenhuma lista', () => {
         render(<ListaTarefas tarefas={[]} onDeletar={vi.fn()} />);
-        const mensagem = screen.getByText('Nenhuma tarefa cadastrada. Adicione uma acima!');
+        const mensagem = screen.getByText('Nenhuma tarefa cadastrada. Clique em + para adicionar!');
         expect(mensagem).toBeInTheDocument();
         expect(screen.queryByRole('list')).not.toBeInTheDocument();
     });
