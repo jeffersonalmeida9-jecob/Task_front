@@ -14,7 +14,7 @@ describe('TarefaItem', () => {
         render(<TarefaItem texto="Estudar Vitest" />);
         const setaEsquerda = screen.queryByRole('button', { name: '←' });
         const setaDireita = screen.queryByRole('button', { name: '→' });
-        const botaoX = screen.getByRole('button', { name: 'X' });
+        const botaoX = screen.getByRole('button',{ name: 'Excluir tarefa' });
         expect(setaEsquerda).not.toBeInTheDocument();
         expect(setaDireita).not.toBeInTheDocument();
         expect(botaoX).toBeInTheDocument();
@@ -53,7 +53,7 @@ describe('TarefaItem', () => {
         const user = userEvent.setup();
         const onDeletar = vi.fn();
         render(<TarefaItem texto="Estudar" onDeletar={onDeletar} />);
-        await user.click(screen.getByRole('button', { name: 'X' }));
+        await user.click(screen.getByRole('button',{ name: 'Excluir tarefa' }));
         expect(onDeletar).toHaveBeenCalledTimes(1);
     });
 
